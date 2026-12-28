@@ -96,8 +96,8 @@ button:focus-visible{outline:3px solid #e0b24a;outline-offset:2px}
     <p><b>画面のあとは、本物で。</b>コップとお皿の片づけなど、家の中の「分ける」につなげるのがおすすめです。</p>
     <h2>すすめ方</h2>
     <ol>
-      <li>はじめは「1 おなじ もの」です。まったく同じ、くるまとコップを分けます。できるようになったら、右上の点を1秒ほど長押しして「2 おなじ なまえ」（色・形・大きさの違う、くるまとコップ）を選びます。</li>
-      <li>手前に物が1つ出ます。<b>「くるまだよ」のように名前を言ってください</b>。はじめは、機械の声は出ません。</li>
+      <li>はじめは「1 おなじ もの」です。まったく同じ、くるまとコップを分けます。できるようになったら、右上の点を1秒ほど長押しして、「2 おなじ なまえ」、「3・4 いろ」、「5・6 かたち」の順に選びます。</li>
+      <li>手前に物が1つ出ます。<b>「くるまだよ」のように名前を言ってください</b>。色で分けるときは「あかだよ」、形で分けるときは「まるだよ」のように言います。はじめは、機械の声は出ません。</li>
       <li>子どもが指で物を運び、皿の上で指をはなすと、皿に入ります。</li>
       <li>入ったら、<b>もう一度名前を言ってください</b>。次の物が出ます。</li>
       <li>違う皿に入れたときは、×や失敗の音は出さず、物はそのまま皿に残ります。次の物も出ずに待っています。見本を指さして、<b>「どれと一緒かな」と一緒に見比べてください</b>。子どもが自分で、もう一度運んで直せます。</li>
@@ -106,6 +106,15 @@ button:focus-visible{outline:3px solid #e0b24a;outline-offset:2px}
       <li>むずかしいときは、画面のはしの手のしるしを少し長押しすると、大人の手が1つだけ分けて見せます。子どもの手に、あなたの手をそえて一緒に動かしてもかまいません。</li>
       <li>指で運ぶのがむずかしい子は、設定の「くわしく」で「さわって えらぶ」に変えられます。物にさわってから、皿にさわると入ります。</li>
     </ol>
+    <h2>だんかいごとの、分ける手がかり</h2>
+    <ul>
+      <li><b>1 おなじ もの</b>：まったく同じ物どうし。</li>
+      <li><b>2 おなじ なまえ</b>：見た目が違っても、同じ名前の物どうし。</li>
+      <li><b>3 いろ（形は おなじ）</b>：同じ形の石を、色で分ける。3色くらい分けられれば十分です。</li>
+      <li><b>4 いろ（形は ちがう）</b>：形が違っても、色で分ける。</li>
+      <li><b>5 かたち（色は おなじ）</b>：同じ色の、まる・さんかく・しかくを、形で分ける。</li>
+      <li><b>6 かたち（色は ちがう）</b>：色が違っても、形で分ける。色で選んでいるようなら、見本の形を指でなぞって見せたり、5にもどしたりしてください。</li>
+    </ul>
     <h2>見るところ</h2>
     <ul>
       <li><b>見本を見たか</b>：入れる前に、皿の見本へ目が向いたか。</li>
@@ -118,6 +127,7 @@ button:focus-visible{outline:3px solid #e0b24a;outline-offset:2px}
     <ul>
       <li>まったく同じ物を、2〜3種類、それぞれ5個くらい用意します（ミニカーとコップなど）。皿に見本を入れ、<b>1つずつ渡して</b>、見比べて入れるように教えます。できたら、いくつか一緒に、最後は全部渡します。</li>
       <li>次に、色や形や大きさの違う物を、同じ名前でまとめます（いろいろな車と、いろいろなコップ）。</li>
+      <li>色は、色のついたおはじきや積み木など、同じ形の物から。そのあと、形の違う物を色で分けます。形は、同じ色の物から。そのあと、色の違う物を形で分けます。</li>
       <li>分けるときも、分けたあとも、<b>必ず名前を言います</b>。</li>
       <li>毎日の生活では、食器の片づけ、洗濯物（靴下とタオル）、おもちゃを箱にしまうときなどに。</li>
       <li>まだむずかしいときは、<b>手の動かし方が違う物</b>で分けます。輪投げの輪は棒に入れる、磁石のついた絵カードはボードにはる、旗は粘土にさす、というように、2〜3種類を用意します。</li>
@@ -169,8 +179,19 @@ button:focus-visible{outline:3px solid #e0b24a;outline-offset:2px}
         <div class="opts two">
           <button class="opt" data-set="stage" data-v="1">1 おなじ もの</button>
           <button class="opt" data-set="stage" data-v="2">2 おなじ なまえ</button>
+          <button class="opt" data-set="stage" data-v="3">3 いろ<br><small>形は おなじ</small></button>
+          <button class="opt" data-set="stage" data-v="4">4 いろ<br><small>形は ちがう</small></button>
+          <button class="opt" data-set="stage" data-v="5">5 かたち<br><small>色は おなじ</small></button>
+          <button class="opt" data-set="stage" data-v="6">6 かたち<br><small>色は ちがう</small></button>
         </div>
-        <p class="note">1＝まったく同じ物を分ける。2＝色・形・大きさが違っても、同じ名前の物を分ける。自動では進みません。変えると、とじたときに新しい回からはじめます。</p>
+        <p class="note">1＝まったく同じ物を分ける。2＝見た目が違っても、同じ名前の物を分ける。3・4＝色で分ける。5・6＝形で分ける。自動では進みません。変えると、皿の数も、そのだんかいに合う数に変わり、とじたときに新しい回からはじめます。</p>
+      </div>
+      <div class="row" id="matRow">
+        <h3>だんかい4で使う物</h3>
+        <div class="opts">
+          <button class="opt" data-set="mat" data-v="shape" aria-label="まる・さんかく・しかく">○ △ □</button>
+          <button class="opt" data-set="mat" data-v="thing">くるま・コップ</button>
+        </div>
       </div>
     </section>
 
@@ -191,7 +212,7 @@ button:focus-visible{outline:3px solid #e0b24a;outline-offset:2px}
           <button class="opt" data-set="plates" data-v="2">2まい</button>
           <button class="opt" data-set="plates" data-v="3">3まい</button>
         </div>
-        <p class="note">2まい＝くるま・コップ。3まい＝りんごも出ます。</p>
+        <p class="note">だんかい1・2は、3まいにすると、りんごも出ます。色と形のだんかいは、3まいにすると、色や形が3種類になります。</p>
       </div>
       <div class="row">
         <h3>1回に分ける物</h3>
@@ -233,7 +254,7 @@ button:focus-visible{outline:3px solid #e0b24a;outline-offset:2px}
           <button class="opt" data-set="voice" data-v="off">なし</button>
           <button class="opt" data-set="voice" data-v="name">あり</button>
         </div>
-        <p class="note">なし：大人の声で「くるまだよ」のように言います（おすすめ）。あり：渡すときと、同じ仲間の皿に入ったときに、端末の声が名前を言います。</p>
+        <p class="note">なし：大人の声で「くるまだよ」のように言います（おすすめ）。あり：渡すときと、同じ仲間の皿に入ったときに、端末の声が名前を言います。色のだんかいでは「あか」、形のだんかいでは「まる」のように言います。</p>
         <button id="voiceTestBtn" class="opt wide" type="button">声をためす</button>
         <p id="voiceMsg" class="note" role="status"></p>
       </div>
@@ -336,7 +357,7 @@ const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 const TAU = Math.PI * 2, PI = Math.PI;
 
 // ---- 設定（保存しない）----
-const S = { stage: '1', give: 'one', plates: '2', num: '4', samp: '1', pos: 'fix', miss: 'stay', op: 'drag', voice: 'off', mspd: 'slow', next: 'auto', touch: 'first', look: 'mid', cel: 'soft', vol: 30, sound: true, skin: 'a' };
+const S = { stage: '1', mat: 'shape', give: 'one', plates: '2', num: '4', samp: '1', pos: 'fix', miss: 'stay', op: 'drag', voice: 'off', mspd: 'slow', next: 'auto', touch: 'first', look: 'mid', cel: 'soft', vol: 30, sound: true, skin: 'a' };
 const SKIN = { a: '#f1cfae', b: '#d9a77c', c: '#9c6b4a' };
 const LOOK = { soft: { edge: 0.14, lw: 1 }, mid: { edge: 0.26, lw: 1.5 }, strong: { edge: 0.5, lw: 2.6 } };
 const SLEEVE = '#d9c39a';                 // 大人の服（サーキット あそびの大人と同じ色）
@@ -556,9 +577,12 @@ const slotPos = (pl, i) => ({ x: L.P[pl].x + slots()[i][0] * L.R, y: L.P[pl].y +
 const sampPos = (pl, i) => ({ x: L.P[pl].x + (S.samp === '2' ? (i ? 1 : -1) * (L.few ? 0.37 : 0.32) : 0) * L.R, y: L.P[pl].y });
 
 // ---- 物。v＝見た目の番号、z＝大きさ。1 は同じ見た目だけ、2 はいろいろな見た目 ----
-const NAME = { car: 'くるま', cup: 'コップ', apple: 'りんご' }, KINDS = ['car', 'cup', 'apple'];
+const NAME = { car: 'くるま', cup: 'コップ', apple: 'りんご', red: 'あか', yellow: 'きいろ', blue: 'あお', maru: 'まる', sankaku: 'さんかく', shikaku: 'しかく' };
+const KINDS = ['car', 'cup', 'apple'], COLS = ['red', 'yellow', 'blue'], SHAPES = ['maru', 'sankaku', 'shikaku'];
+const PAINT = { red: '#e25a49', yellow: '#f6cd4b', blue: '#2f66ab' };     // 明るさにも差をつける
+const PLATES0 = { 1: '2', 2: '2', 3: '3', 4: '2', 5: '3', 6: '3' };        // だんかいごとの、皿の数のはじめの値
 const LOOKS = { car: 6, cup: 6, apple: 5 };
-const SIZE = { car: [1, 0.86, 1.08, 1.1, 0.8, 1], cup: [1, 0.86, 1.06, 1.04, 0.8, 0.96], apple: [1, 0.8, 1.06, 0.92, 0.74] };
+const SIZE = { car: [1, 0.86, 1.08, 1.1, 0.8, 1], cup: [1, 0.86, 1.06, 1.04, 0.8, 0.96], apple: [1, 0.8, 1.06, 0.92, 0.74], stone: [0.92], maru: [1], sankaku: [1], shikaku: [1] };
 
 // ph: show（出てくる）／play（子どもの番）／demo（見本）／found・done（できた）／end
 const G = { ph: 'idle', busy: false, demo: false, found: 0, miss: 0 };
@@ -569,16 +593,28 @@ const phrase = () => NAME[(items[Math.max(0, given - 1)] || { kind: 'car' }).kin
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const total = () => S.plates === '3' ? (S.num === '4' ? 3 : 6) : Number(S.num);
 
+// 1回分の仲間（皿の名札）と、その見本・分ける物を決める。kind＝仲間、art＝絵、v＝見た目、c＝色
+// 3〜6 は、分ける手がかりを1つにするため、もう一方の特徴（色で分けるときの形、形で分けるときの色）を、どの皿も同じ組み合わせにする
+function deal(n, per, sm){
+  const st = S.stage, cyc = (a, m) => Array.from({ length: m }, (_, i) => a[i % a.length]);
+  let base, looks;
+  if (st <= '2'){
+    base = KINDS.slice(0, n);
+    looks = kind => { const vs = st === '1' ? [0, 0, 0, 0, 0] : shuffle([...Array(LOOKS[kind]).keys()]); return vs.map(v => ({ art: kind, v })); };   // 2 は、同じ見た目を2度使わない
+    return { base, of: kind => { const l = looks(kind); return { samp: l.slice(0, sm), items: l.slice(sm, sm + per) }; } };
+  }
+  const color = st <= '4', all = st === '3' ? ['stone'] : st === '4' ? (S.mat === 'thing' ? ['car', 'cup'] : SHAPES) : st === '5' ? ['red'] : COLS;
+  base = (color ? (st === '4' && S.mat === 'thing' ? ['red', 'blue', 'yellow'] : COLS) : SHAPES).slice(0, n);
+  const o = shuffle(all.slice()), sa = cyc(o, sm), it = cyc(o.slice(sm % o.length).concat(o.slice(0, sm % o.length)), per);          // 見本と違う特徴の物から使う
+  const mk = (g, x) => color ? { art: x, v: 0, c: g } : { art: g, v: 0, c: x };
+  return { base, of: g => ({ samp: sa.map(x => mk(g, x)), items: it.map(x => mk(g, x)) }) };
+}
 function makeRound(){
-  const n = Number(S.plates), base = KINDS.slice(0, n), per = total() / n, sm = Number(S.samp);
+  const n = Number(S.plates), per = total() / n, sm = Number(S.samp), d = deal(n, per, sm), base = d.base;
   if (S.pos === 'swap' && order.length === n){ const was = order.join(); do { order = shuffle(base.slice()); } while (order.join() === was); }
   else if (S.pos !== 'swap' || order.length !== n) order = base;
   samples = []; let bag = [];
-  order.forEach((kind, pl) => {
-    const vs = S.stage === '1' ? null : shuffle([...Array(LOOKS[kind]).keys()]);           // 2 は、同じ見た目を2度使わない
-    for (let i = 0; i < sm; i++) samples.push({ kind, pl, i, v: vs ? vs[i] : 0 });
-    for (let i = 0; i < per; i++) bag.push({ kind, v: vs ? vs[sm + i] : 0 });
-  });
+  order.forEach((kind, pl) => { const q = d.of(kind); q.samp.forEach((o, i) => samples.push({ ...o, kind, pl, i })); q.items.forEach(o => bag.push({ ...o, kind })); });
   // 同じ仲間が3つ続かない順番
   const run3 = b => b.some((q, i) => i > 1 && q.kind === b[i - 1].kind && q.kind === b[i - 2].kind);
   do shuffle(bag); while (run3(bag));
@@ -728,21 +764,36 @@ function plate(p){
 }
 function drawIt(o, x, y, r, a, upk){
   if (a < 0.01) return;
-  const k = r * SIZE[o.kind][o.v] / 27;
+  const k = r * SIZE[o.art][o.v] / 27;
   ctx.save(); ctx.globalAlpha = a;
-  ctx.beginPath(); ctx.ellipse(x, y + 19 * k + upk * 10, 24 * k * (1 + upk * 0.08), 6 * k, 0, 0, TAU); ctx.fillStyle = 'rgba(90,64,40,' + (0.16 - upk * 0.05) + ')'; ctx.fill();
-  ctx.translate(x, y - upk * r * 0.12); ctx.scale(k, k); ART[o.kind](o.v, k); ctx.restore();
+  ctx.beginPath(); ctx.ellipse(x, y + (o.art === 'stone' ? 15 : 19) * k + upk * 10, 24 * k * (1 + upk * 0.08), 6 * k, 0, 0, TAU); ctx.fillStyle = 'rgba(90,64,40,' + (0.16 - upk * 0.05) + ')'; ctx.fill();
+  ctx.translate(x, y - upk * r * 0.12); ctx.scale(k, k); ART[o.art](o.v, k, PAINT[o.c]); ctx.restore();
 }
 const inkK = k => { ctx.strokeStyle = edgeCol(); ctx.lineWidth = edgeW() / k; ctx.lineJoin = 'round'; ctx.stroke(); };
 const path = (...p) => { ctx.beginPath(); p.forEach(q => q.length === 2 ? (q === p[0] ? ctx.moveTo(q[0], q[1]) : ctx.lineTo(q[0], q[1])) : ctx.quadraticCurveTo(q[0], q[1], q[2], q[3])); };
 const GLASS = '#d8eef8';
 const wheel = (x, y, r) => { dotC(x, y, r, '#4a4038'); dotC(x, y, r * 0.43, '#cfc6b8'); };
+function slab(k, c, f){
+  ctx.lineJoin = 'round';
+  ctx.save(); ctx.translate(0, 4.5); f(); ctx.fillStyle = shade(c, -0.24); ctx.fill(); inkK(k); ctx.restore();
+  f(); ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.6; ctx.stroke();
+}
 const ART = {
   // 0 乗用車／1 小さい丸い車／2 バス／3 トラック／4 ジープ／5 ワゴン
-  car(v, k){
+  // ご石のような、丸くて平たい石
+  stone(v, k, c){
+    ctx.beginPath(); ctx.ellipse(0, 3, 23, 16.5, 0, 0, TAU); ctx.fillStyle = shade(c, -0.22); ctx.fill(); inkK(k);
+    ctx.beginPath(); ctx.ellipse(0, -1.5, 23, 15.5, 0, 0, TAU); ctx.fillStyle = c; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-8, -7, 7, 3.4, -0.35, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fill();
+  },
+  // 木の板の、まる・さんかく・しかく（下に、少し厚みを見せる）
+  maru(v, k, c){ slab(k, c, () => { ctx.beginPath(); ctx.arc(0, 0, 21, 0, TAU); }); },
+  sankaku(v, k, c){ slab(k, c, () => { ctx.beginPath(); ctx.moveTo(0, -21); ctx.lineTo(24, 18.5); ctx.lineTo(-24, 18.5); ctx.closePath(); }); },
+  shikaku(v, k, c){ slab(k, c, () => { ctx.beginPath(); ctx.rect(-19.5, -19.5, 39, 39); }); },
+  car(v, k, tint){
     const fill = c => { ctx.fillStyle = c; ctx.fill(); inkK(k); }, win = (x, y, w, h) => { rrect(x, y, w, h, 1.6); ctx.fillStyle = GLASS; ctx.fill(); };
     if (v === 0){
-      const c = '#5f9fd0'; path([-13, -4], [-8, -15], [9, -15], [15, -4]); ctx.closePath(); fill(c); rrect(-25, -5, 50, 17, 6); fill(c);
+      const c = tint || '#5f9fd0'; path([-13, -4], [-8, -15], [9, -15], [15, -4]); ctx.closePath(); fill(c); rrect(-25, -5, 50, 17, 6); fill(c);
       win(-9.500, -12.5, 8, 7); win(1, -12.5, 9, 7); dotC(22, 1, 2, '#fbe7a0'); wheel(-13, 12, 6.4); wheel(13, 12, 6.4);
     } else if (v === 1){
       const c = '#e46a52'; path([-24, 11], [-26, 0, -15, -3], [-12, -19, 1, -19], [14, -19, 16, -3], [26, -1, 24, 11]); ctx.closePath(); fill(c);
@@ -760,12 +811,12 @@ const ART = {
     }
   },
   // 0 マグ／1 とうめいのコップ／2 スープ用の丸いコップ／3 足つき／4 両手のコップ／5 ティーカップ
-  cup(v, k){
+  cup(v, k, tint){
     const fill = c => { ctx.fillStyle = c; ctx.fill(); inkK(k); };
     const ear = (x, y, r, c, d) => { ctx.beginPath(); ctx.arc(x, y, r, d > 0 ? -1.45 : PI - 1.45, d > 0 ? 1.45 : PI + 1.45); ctx.lineCap = 'round'; ctx.strokeStyle = shade(c, -0.24); ctx.lineWidth = 6.4; ctx.stroke(); ctx.strokeStyle = c; ctx.lineWidth = 4.6; ctx.stroke(); };
     const lip = (rx, y, c) => { ctx.beginPath(); ctx.ellipse(0, y, rx, rx * 0.2, 0, 0, TAU); fill(c); };
     if (v === 0){
-      const c = '#f0b955'; ear(15, 1, 9, c, 1); path([-17, -18], [-15, 15], [-14, 20, -9, 20], [9, 20], [14, 20, 15, 15], [17, -18]); ctx.closePath(); fill(c); lip(17, -18, shade(c, -0.18));
+      const c = tint || '#f0b955'; ear(15, 1, 9, c, 1); path([-17, -18], [-15, 15], [-14, 20, -9, 20], [9, 20], [14, 20, 15, 15], [17, -18]); ctx.closePath(); fill(c); lip(17, -18, shade(c, -0.18));
     } else if (v === 1){
       path([-14, -21], [-11, 20], [11, 20], [14, -21]); ctx.closePath(); fill('rgba(196,226,240,.85)'); path([-13, -4], [-11, 18], [11, 18], [13, -4]); ctx.closePath(); ctx.fillStyle = 'rgba(132,190,220,.6)'; ctx.fill(); lip(14, -21, 'rgba(232,245,250,.95)'); ctx.beginPath(); ctx.moveTo(-8, -10); ctx.lineTo(-6.5, 12); ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.stroke();
     } else if (v === 2){
@@ -910,7 +961,7 @@ $('introBtn').addEventListener('click', () => { ensureAC(); unlockSpeech(); intr
 const gear = $('gear');
 let holdTimer = null, pendingNew = false, roundBefore = '';
 // 遊びの形が変わる設定だけ、とじたときに新しい回から
-const roundKey = () => [S.stage, S.give, S.plates, S.num, S.samp, S.pos].join();
+const roundKey = () => [S.stage, S.stage === '4' && S.mat, S.give, S.plates, S.num, S.samp, S.pos].join();
 function openPanel(){ dropDrag(); stopSpeech(); undoStack.length = 0; setMore(false); markOpts(); pendingNew = false; roundBefore = roundKey(); $('panel').classList.add('open'); $('closeBtn').focus({ preventScroll: true }); $('panel').querySelector('.sheet').scrollTop = 0; }
 function closePanel(){
   $('panel').classList.remove('open'); gear.focus();
@@ -924,7 +975,7 @@ gear.addEventListener('pointerdown', e => {
 ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => gear.addEventListener(ev, () => { clearTimeout(holdTimer); gear.classList.remove('hold'); }));
 gear.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openPanel(); } });
 
-function curOpts(){ return { stage: S.stage, give: S.give, plates: S.plates, num: S.num, samp: S.samp, pos: S.pos, miss: S.miss, op: S.op, voice: S.voice, mspd: S.mspd, next: S.next, touch: S.touch, look: S.look, cel: S.cel, vol: S.sound ? String(S.vol) : '0', skin: S.skin }; }
+function curOpts(){ return { stage: S.stage, mat: S.mat, give: S.give, plates: S.plates, num: S.num, samp: S.samp, pos: S.pos, miss: S.miss, op: S.op, voice: S.voice, mspd: S.mspd, next: S.next, touch: S.touch, look: S.look, cel: S.cel, vol: S.sound ? String(S.vol) : '0', skin: S.skin }; }
 const MORE_DEF = { op: 'drag', touch: 'first', look: 'mid', cel: 'soft', vol: '30', skin: 'a' };
 const MORE_LBL = { op: { tap: '動かし方：さわって えらぶ' }, touch: { all: '触れ方：どの指でも' }, look: { soft: '見た目：やさしい', strong: '見た目：はっきり' }, cel: { none: 'お祝い：なし', mid: 'お祝い：ふつう', big: 'お祝い：派手' }, vol: { '0': '音：なし', '15': '音：小', '45': '音：大' }, skin: { b: '肌の色2', c: '肌の色3' } };
 function markOpts(){
@@ -933,15 +984,16 @@ function markOpts(){
   $('voiceMsg').textContent = S.voice === 'off' ? '' : !SYN ? 'この端末では、読み上げが使えません。大人の声で行ってください。' : !S.sound ? '「くわしく」の音が「なし」なので、声も出ません。' : !VOICE ? 'この端末で、日本語の声が見つかりませんでした。「声をためす」で確かめてください。' : '';
   const ch = Object.keys(MORE_DEF).filter(k => cur[k] !== MORE_DEF[k]).map(k => (MORE_LBL[k] && MORE_LBL[k][cur[k]]) || '').filter(Boolean);
   $('moreMark').textContent = ch.length ? '変えている：' + ch.join('・') : '';
+  $('matRow').style.display = S.stage === '4' ? '' : 'none';
   $('numA').textContent = S.plates === '3' ? '3つ' : '4つ';           // どの皿も同じ数になるように
   $('undoBtn').disabled = !undoStack.length;
 }
 function applySet(k, v){
   if (k === 'vol'){ const n = Number(v); if (n > 0){ S.vol = n; S.sound = true; } else S.sound = false; applyVol(); }
-  else { S[k] = v; if (k === 'op' && started) unsel(true); }
+  else { S[k] = v; if (k === 'op' && started) unsel(true); if (k === 'stage') S.plates = PLATES0[v]; }
 }
 const undoStack = [];
-function pushUndo(k, v){ undoStack.push({ k, v }); if (undoStack.length > 30) undoStack.shift(); }
+function pushUndo(k, v, plates){ undoStack.push({ k, v, plates }); if (undoStack.length > 30) undoStack.shift(); }
 function setMore(open){ $('more').classList.toggle('open', open); $('moreBtn').setAttribute('aria-expanded', String(open)); }
 let bgDown = false;                                // 長押しの指をはなしただけで、とじないように
 $('panel').addEventListener('pointerdown', e => { bgDown = e.target === $('panel'); });
@@ -951,10 +1003,10 @@ $('panel').addEventListener('click', e => {
   if (b.dataset.set){
     const k = b.dataset.set, v = b.dataset.v, prev = curOpts()[k];
     if (prev === v) return;
-    pushUndo(k, prev);
+    pushUndo(k, prev, S.plates);
     applySet(k, v); markOpts();
   } else if (b.id === 'undoBtn'){
-    const u = undoStack.pop(); if (u) applySet(u.k, u.v);
+    const u = undoStack.pop(); if (u){ applySet(u.k, u.v); if (u.k === 'stage') S.plates = u.plates; }
     markOpts();
   } else if (b.id === 'againBtn'){ pendingNew = true; closePanel(); }
   else if (b.id === 'demoMenuBtn'){ unlockSpeech(); closePanel(); if (['found', 'done', 'end'].includes(G.ph)) G.ph = 'play'; demo(); }
@@ -972,7 +1024,7 @@ window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(()
 // 自動確認用（画面には出ない）
 window.__wk = {
   st: () => ({ ph: G.ph, busy: G.busy, demo: G.demo, found: G.found, miss: G.miss, given, frozen, drag: !!drag, sel: sel ? sel.id : -1, order: order.slice(), R: L.R * V.s, pr: L.pr * V.s, br: L.br * V.s, hand: hand.a,
-    plates: L.P.map(toS), tray: { ...toS(L.tr), w: L.tr.w * V.s, h: L.tr.h * V.s }, samples: samples.map(q => ({ kind: q.kind, v: q.v, pl: q.pl, ...toS(sampPos(q.pl, q.i)) })), items: items.map(it => ({ id: it.id, kind: it.kind, v: it.v, pl: it.pl, slot: it.slot, ok: ok(it), a: it.a, lock: it.lock, out: !!it.home, r: it.r * V.s, ...toS(it) })), next: $('nextBtn').classList.contains('show') }),
+    plates: L.P.map(toS), tray: { ...toS(L.tr), w: L.tr.w * V.s, h: L.tr.h * V.s }, samples: samples.map(q => ({ kind: q.kind, art: q.art, c: q.c, v: q.v, pl: q.pl, ...toS(sampPos(q.pl, q.i)) })), items: items.map(it => ({ id: it.id, kind: it.kind, art: it.art, c: it.c, v: it.v, pl: it.pl, slot: it.slot, ok: ok(it), a: it.a, lock: it.lock, out: !!it.home, r: it.r * V.s, ...toS(it) })), next: $('nextBtn').classList.contains('show') }),
   set: (k, v) => { applySet(k, v); markOpts(); }, round: () => newRound(), demo: () => demo(), speed: k => { timeScale = k; }
 };
 
