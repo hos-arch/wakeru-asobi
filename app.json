@@ -1,0 +1,11 @@
+{
+  "id": "wakeru-asobi",
+  "title": "わける あそび",
+  "desc": "見本と見くらべて、お皿に分ける。",
+  "url": "https://wakeru-asobi.vbw.workers.dev/",
+  "order": [15],
+  "icon": "wakeru",
+  "thumb": "",
+  "group": "main",
+  "hidden": false
+}
