@@ -105,7 +105,7 @@ button:focus-visible{outline:3px solid #e0b24a;outline-offset:2px}
       <li>入ったら、<b>もう一度名前を言ってください</b>。次の物が出ます。</li>
       <li>違う皿に入れたときは、×や失敗の音は出さず、物はそのまま皿に残ります。次の物も出ずに待っています。見本を指さして、<b>「どれと一緒かな」と一緒に見比べてください</b>。子どもが自分で、もう一度運んで直せます。</li>
       <li>全部分けられたら、小さなお祝いのあと、次の回がはじまります。</li>
-      <li>1つずつできるようになったら、設定の「渡し方」を「2つずつ」「ぜんぶ」に変えていきます。</li>
+      <li>「1・2」は1つずつ出ます。できるようになったら、設定の「渡し方」を「2つずつ」「ぜんぶ」に変えていきます。「3〜6」（色と形）は、分ける物が全部見えているところからはじまります。どれから分けるかは、お子さんが選びます。むずかしいときは「1つずつ」に変えてください。</li>
       <li>むずかしいときは、画面のはしの手のしるしを少し長押しすると、大人の手が1つだけ分けて見せます。子どもの手に、あなたの手をそえて一緒に動かしてもかまいません。</li>
       <li>指で運ぶのがむずかしい子は、設定の「くわしく」で「さわって えらぶ」に変えられます。物にさわってから、皿にさわると入ります。</li>
     </ol>
@@ -210,7 +210,7 @@ button:focus-visible{outline:3px solid #e0b24a;outline-offset:2px}
           <button class="opt" data-set="give" data-v="two">2つずつ</button>
           <button class="opt" data-set="give" data-v="all">ぜんぶ</button>
         </div>
-        <p class="note">1つずつからはじめます。出ている物が全部、同じ仲間の皿に入ると、次の物が出ます。</p>
+        <p class="note">「もの」のだんかいは1つずつ、「いろ・かたち」のだんかいは全部見えているところからはじめます。むずかしいときは、1つずつに変えてください。出ている物が全部、同じ仲間の皿に入ると、次の物が出ます。</p>
       </div>
       <div class="row">
         <h3>皿の数</h3>
@@ -587,6 +587,12 @@ const NAME = { car: 'くるま', cup: 'コップ', apple: 'りんご', red: 'あ
 const KINDS = ['car', 'cup', 'apple'], COLS = ['red', 'yellow', 'blue'], SHAPES = ['maru', 'sankaku', 'shikaku'];
 const PAINT = { red: '#e25a49', yellow: '#f6cd4b', blue: '#2f66ab' };     // 明るさにも差をつける
 const PLATES0 = { 1: '2', 2: '2', 3: '3', 4: '2', 5: '3', 6: '3' };        // だんかいごとの、皿の数のはじめの値
+// 物（1・2）は1つずつ。色と形（3〜6）は、分ける物が全部見えているところから。組をまたぐときだけ変える（大人が選んだ渡し方を残すため）
+const looks = v => +v >= 3;
+function toStage(v){
+  if (looks(v) !== looks(S.stage)) Object.assign(S, looks(v) ? { give: 'all', num: '6' } : { give: 'one', num: '4' });
+  S.stage = v; S.plates = PLATES0[v];
+}
 const LOOKS = { car: 6, cup: 6, apple: 5 };
 const SIZE = { car: [1, 0.86, 1.08, 1.1, 0.8, 1], cup: [1, 0.86, 1.06, 1.04, 0.8, 0.96], apple: [1, 0.8, 1.06, 0.92, 0.74], stone: [0.92], maru: [1], sankaku: [1], shikaku: [1] };
 
@@ -1011,10 +1017,11 @@ function markOpts(){
 }
 function applySet(k, v){
   if (k === 'vol'){ const n = Number(v); if (n > 0){ S.vol = n; S.sound = true; } else S.sound = false; applyVol(); }
-  else { S[k] = v; if (k === 'op' && started) unsel(true); if (k === 'stage') S.plates = PLATES0[v]; }
+  else if (k === 'stage') toStage(v);
+  else { S[k] = v; if (k === 'op' && started) unsel(true); }
 }
 const undoStack = [];
-function pushUndo(k, v, plates){ undoStack.push({ k, v, plates }); if (undoStack.length > 30) undoStack.shift(); }
+function pushUndo(k, v, was){ undoStack.push({ k, v, was }); if (undoStack.length > 30) undoStack.shift(); }
 function setMore(open){ $('more').classList.toggle('open', open); $('moreBtn').setAttribute('aria-expanded', String(open)); }
 let bgDown = false;                                // 長押しの指をはなしただけで、とじないように
 $('panel').addEventListener('pointerdown', e => { bgDown = e.target === $('panel'); });
@@ -1024,10 +1031,10 @@ $('panel').addEventListener('click', e => {
   if (b.dataset.set){
     const k = b.dataset.set, v = b.dataset.v, prev = curOpts()[k];
     if (prev === v) return;
-    pushUndo(k, prev, S.plates);
+    pushUndo(k, prev, { plates: S.plates, give: S.give, num: S.num });
     applySet(k, v); markOpts();
   } else if (b.id === 'undoBtn'){
-    const u = undoStack.pop(); if (u){ applySet(u.k, u.v); if (u.k === 'stage') S.plates = u.plates; }
+    const u = undoStack.pop(); if (u){ applySet(u.k, u.v); if (u.k === 'stage') Object.assign(S, u.was); }
     markOpts();
   } else if (b.id === 'againBtn'){ pendingNew = true; closePanel(); }
   else if (b.id === 'demoMenuBtn'){ unlockSpeech(); closePanel(); if (['found', 'done', 'end'].includes(G.ph)) G.ph = 'play'; demo(); }
