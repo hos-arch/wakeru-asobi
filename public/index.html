@@ -24,6 +24,9 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #nextBtn{display:none}
 #nextBtn.show{display:block;opacity:.7}
 #nextBtn.hold,#demoBtn.hold{opacity:1;background:rgba(58,51,38,.12)}
+#stageBtn.hold{opacity:1;background:rgba(58,51,38,.12);transform:scale(1.18);transition:transform 1.2s linear}
+@media (max-width:350px){ #side{gap:2px} }
+@media (orientation:landscape) and (max-height:500px){ #side{gap:0;left:calc(env(safe-area-inset-left) + 4px)} .hb.sm{width:40px;height:40px} }
 #freezeBtn .play{display:none}
 #freezeBtn[aria-pressed="true"] .play{display:block}
 #freezeBtn[aria-pressed="true"] .pause{display:none}
@@ -96,7 +99,7 @@ button:focus-visible{outline:3px solid #e0b24a;outline-offset:2px}
     <p><b>画面のあとは、本物で。</b>コップとお皿の片づけなど、家の中の「分ける」につなげるのがおすすめです。</p>
     <h2>すすめ方</h2>
     <ol>
-      <li>はじめは「1 おなじ もの」です。まったく同じ、くるまとコップを分けます。できるようになったら、右上の点を1秒ほど長押しして、「2 おなじ なまえ」、「3・4 いろ」、「5・6 かたち」の順に選びます。</li>
+      <li>はじめは「1 おなじ もの」です。まったく同じ、くるまとコップを分けます。できるようになったら、右上の点を1秒ほど長押しして、「2 おなじ なまえ」、「3・4 いろ」、「5・6 かたち」の順に選びます。画面のはしの階段のしるしを1秒ほど長押しすると、設定を開かずに次のだんかいへ進めます。進むかどうかは、お子さんの様子を見て決めてください。</li>
       <li>手前に物が1つ出ます。<b>「くるまだよ」のように名前を言ってください</b>。色で分けるときは「あかだよ」、形で分けるときは「まるだよ」のように言います。はじめは、機械の声は出ません。</li>
       <li>子どもが指で物を運び、皿の上で指をはなすと、皿に入ります。</li>
       <li>入ったら、<b>もう一度名前を言ってください</b>。次の物が出ます。</li>
@@ -156,6 +159,9 @@ button:focus-visible{outline:3px solid #e0b24a;outline-offset:2px}
   </button>
   <button id="nextBtn" class="hb sm" aria-label="つぎの回へ（支援者用・長押し）" title="つぎへ（長押し）">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l7 7-7 7M13 5l7 7-7 7" fill="none" stroke="#3a3326" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button id="stageBtn" class="hb sm" aria-label="つぎの だんかいへ（支援者用・長押し）" title="つぎの だんかい（長押し）">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h6v-5.5h6V9h6V4" fill="none" stroke="#3a3326" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
   <button id="duskBtn" class="hb sm" aria-pressed="false" aria-label="おしまいの合図（支援者用）" title="おしまい">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16a7 7 0 0 1 14 0" fill="none" stroke="#3a3326" stroke-width="2" stroke-linecap="round"/><path d="M2 19.5h20" stroke="#3a3326" stroke-width="2" stroke-linecap="round"/><path d="M12 5v2.5M5.5 8l1.7 1.7M18.5 8l-1.7 1.7" stroke="#3a3326" stroke-width="2" stroke-linecap="round"/></svg>
@@ -627,6 +633,7 @@ const batch = () => S.give === 'one' ? 1 : S.give === 'two' ? 2 : items.length;
 function clearScene(){
   tasks = []; tws = []; drag = null; sel = null; hand.a = 0;
   Object.assign(G, { ph: 'show', busy: true, demo: false }); $('nextBtn').classList.remove('show');
+  $('stageBtn').style.display = S.stage === '6' ? 'none' : '';     // さいごの だんかいでは出さない
 }
 let ready1 = 0;
 function setup(){ clearScene(); makeRound(); layout(); plA = 0; ready1 = 1; }
@@ -944,6 +951,20 @@ nextBtn.addEventListener('pointerdown', e => {
 });
 ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => nextBtn.addEventListener(ev, () => { clearTimeout(nextT); nextBtn.classList.remove('hold'); }));
 nextBtn.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && nextBtn.classList.contains('show')){ e.preventDefault(); endRound(); } });
+// つぎの だんかいへ（長押し1.2秒。子どもが偶然おしても進まないように長め）
+function nextStage(){
+  if (S.stage === '6') return;
+  ensureAC(); if (frozen) setFrozen(false); dropDrag();
+  applySet('stage', String(+S.stage + 1)); markOpts(); newRound();
+}
+let stageT = null;
+const stageBtn = $('stageBtn');
+stageBtn.addEventListener('pointerdown', e => {
+  e.preventDefault(); stageBtn.classList.add('hold');
+  stageT = setTimeout(() => { stageBtn.classList.remove('hold'); nextStage(); }, 1200);
+});
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => stageBtn.addEventListener(ev, () => { clearTimeout(stageT); stageBtn.classList.remove('hold'); }));
+stageBtn.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat){ e.preventDefault(); nextStage(); } });
 // 見本を1回見せる（長押し）
 let demoT = null;
 const demoBtn = $('demoBtn');
